@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Yvra-AI-Solutions/erp-ai-agent-guardrails-prompts/schemas/operator-action.schema.json",
+  "title": "DeterministicOperatorAction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action_type", "screen_key", "requires_user_preview", "commit_allowed", "fields"],
+  "properties": {
+    "action_type": {
+      "type": "string",
+      "enum": ["search.execute", "draft.fill", "guidance.show"]
+    },
+    "screen_key": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "requires_user_preview": {
+      "type": "boolean"
+    },
+    "commit_allowed": {
+      "type": "boolean",
+      "const": false
+    },
+    "fields": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["control_id", "proposed_value"],
+        "properties": {
+          "control_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "proposed_value": { "type": "string", "maxLength": 256 }
+        }
+      }
+    }
+  }
+}

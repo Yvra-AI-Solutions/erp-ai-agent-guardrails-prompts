@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title-02 desc-02">
+  <title id="title-02">Boas Práticas de Implementação de Agentes de IA sobre ERPs: Banco Exposto vs. Operador Determinístico de UI</title>
+  <desc id="desc-02">Diagrama arquitetural mostrando como contratos fechados JSON Schema, escopos disjuntos e confirmação humana protegem o ERP contra OWASP LLM06 Excessive Agency.</desc>
+  <defs>
+    <linearGradient id="bgGrad02" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090d"/>
+      <stop offset="100%" stop-color="#14101d"/>
+    </linearGradient>
+    <linearGradient id="yvraGrad02" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6e2049"/>
+      <stop offset="50%" stop-color="#cd4189"/>
+      <stop offset="100%" stop-color="#f2b6da"/>
+    </linearGradient>
+    <marker id="arrowGreen02" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowPink02" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ee66a5"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="500" rx="20" fill="url(#bgGrad02)"/>
+  <rect x="1" y="1" width="958" height="498" rx="19" fill="none" stroke="#ffffff" stroke-opacity="0.1"/>
+
+  <text x="36" y="42" fill="#f2b6da" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="2">DEFENSE-IN-DEPTH PARA AGENTES B2B • MITIGAÇÃO OWASP LLM06:2025</text>
+  <text x="36" y="72" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700">Integração Direta ao Banco vs. Camada Determinística de UI com Guardrails</text>
+  <rect x="36" y="86" width="230" height="3" rx="1.5" fill="url(#yvraGrad02)"/>
+
+  <!-- LEFT COLUMN: ANTI-PATTERN -->
+  <rect x="36" y="110" width="330" height="356" rx="14" fill="#1a1014" stroke="#ef4444" stroke-opacity="0.4"/>
+  <rect x="54" y="128" width="234" height="24" rx="12" fill="#ef4444" fill-opacity="0.2"/>
+  <text x="171" y="144" text-anchor="middle" fill="#fca5a5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">✕ ANTI-PATTERN: EXCESSIVE AGENCY</text>
+
+  <rect x="58" y="170" width="286" height="56" rx="10" fill="#120b0e" stroke="#ef4444" stroke-opacity="0.35"/>
+  <text x="201" y="193" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600">LLM com Credencial SQL / Cliques (x,y)</text>
+  <text x="201" y="212" text-anchor="middle" fill="#fca5a5" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">screen.write irrestrito ou DB R/W</text>
+
+  <text x="201" y="250" text-anchor="middle" fill="#ef4444" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700">↓ Bypass das Regras da Aplicação</text>
+
+  <rect x="58" y="268" width="286" height="114" rx="10" fill="#261117" stroke="#ef4444" stroke-opacity="0.5"/>
+  <text x="74" y="293" fill="#fecaca" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700">Falhas Críticas em Produção:</text>
+  <text x="74" y="316" fill="#fca5a5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">• Ignora triggers fiscais e locks da UI</text>
+  <text x="74" y="338" fill="#fca5a5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">• Prompt injection vira UPDATE/DELETE</text>
+  <text x="74" y="360" fill="#fca5a5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">• Cliques cegos acionam Salvar/Transmitir</text>
+
+  <rect x="58" y="398" width="286" height="50" rx="10" fill="#120b0e" stroke="#ef4444" stroke-opacity="0.4"/>
+  <text x="201" y="420" text-anchor="middle" fill="#ef4444" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700">BANCO DO ERP EXPOSTO</text>
+  <text x="201" y="437" text-anchor="middle" fill="#9ca3af" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Corrupção silenciosa e sem trilha HITL</text>
+
+  <!-- RIGHT COLUMN: DETERMINISTIC UI OPERATOR -->
+  <rect x="392" y="110" width="532" height="356" rx="14" fill="#15111f" stroke="#ee66a5" stroke-opacity="0.45"/>
+  <rect x="412" y="128" width="320" height="24" rx="12" fill="#cd4189" fill-opacity="0.25"/>
+  <text x="572" y="144" text-anchor="middle" fill="#f2b6da" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700">✓ BOA PRÁTICA: OPERADOR DETERMINÍSTICO DE UI</text>
+
+  <!-- Layer 1: Intent + Grant Epoch -->
+  <rect x="414" y="168" width="228" height="68" rx="10" fill="#0e0c15" stroke="#ffffff" stroke-opacity="0.16"/>
+  <text x="430" y="190" fill="#ee66a5" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">1. INTENÇÃO DO AGENTE</text>
+  <text x="430" y="209" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Plano Estruturado (JSON)</text>
+  <text x="430" y="226" fill="#a1a1aa" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Sem coordenadas brutas (x,y)</text>
+
+  <line x1="646" y1="202" x2="674" y2="202" stroke="#ee66a5" stroke-width="2" marker-end="url(#arrowPink02)"/>
+
+  <rect x="680" y="168" width="224" height="68" rx="10" fill="#0e0c15" stroke="#ee66a5" stroke-opacity="0.5"/>
+  <text x="696" y="190" fill="#34d399" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">2. POLICY GATE (FAIL-CLOSED)</text>
+  <text x="696" y="209" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Grant Epoch + JSON Schema</text>
+  <text x="696" y="226" fill="#a1a1aa" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11">Revogação imediata por sessão</text>
+
+  <!-- Layer 2: Disjoint Scopes -->
+  <rect x="414" y="256" width="154" height="86" rx="10" fill="#0e0c15" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="428" y="278" fill="#38bdf8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">search.execute</text>
+  <text x="428" y="298" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600">Busca &amp; Leitura</text>
+  <text x="428" y="316" fill="#a1a1aa" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Apenas filtros; nunca</text>
+  <text x="428" y="330" fill="#a1a1aa" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">edita registros TDB*</text>
+
+  <rect x="581" y="256" width="154" height="86" rx="10" fill="#0e0c15" stroke="#f472b6" stroke-opacity="0.45"/>
+  <text x="595" y="278" fill="#f472b6" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">draft.fill</text>
+  <text x="595" y="298" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600">Rascunho Assistido</text>
+  <text x="595" y="316" fill="#a1a1aa" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Exige preview HITL;</text>
+  <text x="595" y="330" fill="#a1a1aa" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">0 cliques em Salvar</text>
+
+  <rect x="748" y="256" width="156" height="86" rx="10" fill="#0e0c15" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <text x="762" y="278" fill="#fbbf24" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">guidance.show</text>
+  <text x="762" y="298" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600">Fallback Visual</text>
+  <text x="762" y="316" fill="#a1a1aa" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">Callouts na tela sem</text>
+  <text x="762" y="330" fill="#a1a1aa" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5">injeção especulativa</text>
+
+  <!-- Layer 3: ERP Validation + Human Commit -->
+  <rect x="414" y="362" width="490" height="86" rx="12" fill="#1b1429" stroke="#34d399" stroke-opacity="0.55"/>
+  <text x="434" y="387" fill="#34d399" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700">3. VALIDAÇÃO NATIVA DO ERP + COMMIT HUMANO (HITL)</text>
+  <text x="434" y="410" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Toda regra fiscal, permissão de perfil e trigger do ERP é preservada na própria interface.</text>
+  <text x="434" y="431" fill="#d4d4d8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Cancelamento via ESC ≤ 250 ms • Pausa automática em modais • Banco 100% isolado da IA</text>
+</svg>
